@@ -19,7 +19,10 @@ try:
     index = MeaningIndex(chunks)
 except Exception:
     index = KeywordIndex(chunks)
-qs = requests.get(f"{BASE}/v1/docqa/challenge", headers=H, timeout=30).json()["questions"]
+resp = requests.get(f"{BASE}/v1/docqa/challenge", headers=H, timeout=30).json()
+if "questions" not in resp:
+    raise SystemExit("The test is not open yet: " + str(resp.get("error") or resp) + "\nFinish Milestones 1 to 4 on your cvfine.com project page first, then run this again.")
+qs = resp["questions"]
 out = []
 for q in qs:
     r = answer(q["text"], index, chat)

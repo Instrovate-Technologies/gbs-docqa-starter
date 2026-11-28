@@ -12,7 +12,7 @@ from rag.search import KeywordIndex, MeaningIndex
 from rag.answer import answer
 
 BASE = os.environ.get("GBS_COURSE_API", "https://cvfine-api-prod-f2ffafhcfvgtfmfb.centralus-01.azurewebsites.net/api")
-TOKEN = os.environ["GBS_TOKEN"]  # shown on your cvfine.com project page
+TOKEN = os.environ.get("GBS_TOKEN") or __import__("getpass").getpass("Paste your personal token (starts with dqa_, hidden as you type): ").strip()
 H = {"Authorization": f"Bearer {TOKEN}"}
 chunks = chunk_pages(load_all())
 try:

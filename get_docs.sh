@@ -3,7 +3,7 @@
 set -e
 TOKEN="${GBS_TOKEN:-}"
 if [ -z "$TOKEN" ]; then
-  echo "Paste your personal token from your cvfine.com project page (it starts with gbs_), then press Enter:"
+  echo "Paste your personal token from your cvfine.com project page (it starts with dqa_), then press Enter:"
   read -r TOKEN
 fi
 mkdir -p docs && rm -f /tmp/gbs_docs.zip
